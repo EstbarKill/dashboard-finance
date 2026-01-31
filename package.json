@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.15",
     "bcrypt": "^6.0.0",

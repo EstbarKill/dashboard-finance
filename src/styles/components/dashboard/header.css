@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer components {
+.store-header {
+  @apply bg-white shadow px-6 py-4 flex items-center justify-between;
+}
+
+.store-header__logo {
+  @apply text-xl font-bold text-gray-800;
+}
+
+.store-header__nav {
+  @apply flex gap-6 text-sm font-medium text-gray-600;
+}
+
+.nav-link {
+  @apply hover:text-black transition;
+}
+
+.nav-link--primary {
+  @apply text-indigo-600 font-semibold;
+}
+
+}

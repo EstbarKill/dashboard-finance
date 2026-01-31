@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer components {
+}
