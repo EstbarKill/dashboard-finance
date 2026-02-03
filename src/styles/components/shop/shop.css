@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer{
+
+.product-card {
+  @apply
+  p-2
+  max-w-50
+  max-h-50
+  bg-cyan-100
+  ring-2
+  ring-blue-300/50
+  shadow-lg
+  shadow-indigo-500/50
+  grid
+  ;
+  transition: transform .2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.buy-btn {
+  @apply bg-blue-200 w-20 h-4 text-black font-bold text-sm rounded-lg
+         hover:bg-gray-800 transition-colors hover:text-white;
+}
+
+.stock {
+  @apply text-xs font-semibold;
+}
+
+.stock.low {
+  @apply text-red-600;
+}
+@media (max-width: 768px) {
+  .shop-layout {
+    @apply grid-cols-1;
+  }
+
+  .shop-sidebar {
+    @apply border-r-0 border-b;
+  }
+}
+
+.featured-section {
+  @apply rounded-lg max-h-80 shadow-lg p-5 mt-3 border-2 border-yellow-400;
+}
+
+.section-title {
+  @apply text-3xl font-bold content-center mx-5;
+}
+
+.featured-slider {
+  @apply flex gap-4 ml-[-30] px-10 h-60 items-center overflow-x-auto ;
+}
+
+.product-image{
+  @apply
+  h-45
+  w-auto
+  rounded-full
+  hover:cursor-pointer
+  hover:shadow-sm
+  hover:rounded-xl;
+
+}
+.product-image:hover{
+  @apply scale-105 transition-transform;
+}
+.product-stock{
+  @apply text-sm font-semibold;
+}
+.featured-slider::-webkit-scrollbar {
+  display: none;
+}
+}

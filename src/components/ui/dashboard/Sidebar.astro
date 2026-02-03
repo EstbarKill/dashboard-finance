@@ -1,0 +1,33 @@
+---
+import { ROUTES } from "../../../config/routes";
+
+const currentPath = Astro.url.pathname;
+---
+<nav class="sidebar">
+<ul class="sidebar-menu">
+  <a href={ROUTES.dashboard.root}>
+  <li class={currentPath === ROUTES.dashboard.root ? "active" : ""}>
+   🐊 General
+  </li>
+</a>
+
+  <a href={ROUTES.dashboard.inventario}>
+  <li class={currentPath === ROUTES.dashboard.inventario ? "active" : ""}>
+    📦 Inventario
+  </li>
+  </a>
+<a href={ROUTES.dashboard.estadisticas}>
+  <li class={currentPath === ROUTES.dashboard.estadisticas ? "active" : ""}>
+    📊 Estadísticas
+  </li>
+  </a>
+
+  <li class={currentPath === ROUTES.dashboard.reportes ? "active" : ""}>
+    <a href={ROUTES.dashboard.reportes}>📑 Reportes</a>
+  </li>
+
+  <li class={currentPath === ROUTES.dashboard.configuraciones ? "active" : ""}>
+    <a href={ROUTES.dashboard.configuraciones}>⚙️ Configuración</a>
+  </li>
+</ul>
+</nav>

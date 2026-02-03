@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer components {
+.product-card {
+  @apply min-w-[220px] bg-white rounded-xl shadow-sm p-4
+         flex flex-col hover:-translate-y-1 transition;
+}
+
+.product-image {
+  @apply h-40 bg-gray-200 rounded-lg mb-3 overflow-hidden;
+}
+
+.product-image img {
+  @apply w-full h-full object-cover;
+}
+
+.product-title {
+  @apply font-semibold text-gray-800;
+}
+
+.product-price {
+  @apply text-lg font-bold mt-1;
+}
+
+.product-stock {
+  @apply text-xs mt-2 font-semibold;
+}
+
+.product-stock.low {
+  @apply text-red-600;
+}
+
+.buy-btn {
+  @apply mt-auto bg-black text-white py-2 rounded-lg
+         hover:bg-gray-800 transition;
+}
+
+}

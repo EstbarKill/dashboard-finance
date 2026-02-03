@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer components {
+.inventary-header {
+  @apply flex justify-between items-center mb-6;
+}
+.inventary-filters{
+  @apply flex gap-7;
+}
+.export-options{
+  @apply flex gap-80 font-bold;
+}
+#search-input{
+  @apply font-bold w-60 h-10 pl-2 my-5 border border-amber-200 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-300;
+}
+#category_id{
+  @apply w-60 h-10 pl-2 my-5 border-amber-400 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-400;
+}
+.inventary-table {
+  @apply w-full bg-white rounded-lg shadow;
+}
+.inventary-table th{
+  @apply bg-white text-xl rounded-lg shadow border-[2px] border-amber-700;
+}
+.inventary-table td{
+  @apply bg-gray-200 border-[1px] text-xl border-amber-600 pl-2;
+}
+#open-modal-btn{
+  @apply bg-amber-400 text-black font-bold px-4 py-2 rounded-md hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-300;
+}
+/* Modal*/
+.hidden {
+  display: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-container {
+  @apply bg-white rounded-lg shadow-xl w-full max-w-3xl p-6;
+}
+
+.modal-header {
+  @apply flex justify-between items-center border-b pb-3;
+}
+
+.modal-close {
+  @apply text-gray-500 hover:text-gray-800 text-xl;
+}
+
+.modal-footer {
+  @apply flex justify-end gap-3 pt-4;
+}
+
+.modal-body {
+  @apply p-4;
+}
+
+.modal-grid
+input,
+select,
+textarea {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400;
+}
+
+.modal-textarea {
+  @apply w-full rounded-md border border-gray-300 px-3 py-2 text-sm
+         resize-none focus:outline-none focus:ring-2 focus:ring-amber-400;
+}
+.modal-textarea textarea {
+  @apply w-full min-h-[80px];
+}
+
+
+.modal-grid {
+  @apply grid grid-cols-2 gap-4 mb-6;
+}
+/* Fin Modal*/
+}

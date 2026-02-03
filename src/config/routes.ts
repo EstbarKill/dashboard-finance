@@ -2,30 +2,27 @@ export const ROUTES = {
   home: "/",
   login: "/login",
 
-  store: {
-    root: "/store",
-    promociones: "/store/promociones",
-    categorias: "/store/categorias",
+  shop: {
+    root: "/shop",
+    promociones: "/shop/promociones",
+    categorias: "/shop/categorias",
+    about:"/shop/about",
+    contacto:"/shop/contacto",
+    estadisticas:"/shop/estadisticas",
   },
 
   dashboard: {
     root: "/dashboard",
-    inventary: "/dashboard/inventary",
-    stadistys:"/dashboard/stadistys",
-    reports: "/dashboard/reports",
-    config: "/dashboard/config"
+    inventario: "/dashboard/inventario",
+    estadisticas:"/dashboard/estadisticas",
+    reportes: "/dashboard/reportes",
+    cuenta:"/dashboard/cuenta",
+    configuraciones: "/dashboard/configuraciones"
   },
-
-  about: {
-    root: "/about"
-  },
-
-  contact: {
-    root: "/contact"
-  },
-
-  stadisty: {
-    root: "/stadisty"
+  admin:{
+    root: "/admin",
+    usuarios: "/admin/usuarios",
+    roles: "/admin/roles",
   },
   prueba: {
     root: "/prueba",

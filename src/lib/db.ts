@@ -5,6 +5,4 @@ export const db = mysql.createPool({
   user: import.meta.env.DB_USER,
   password: import.meta.env.DB_PASSWORD,
   database: import.meta.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10,
 });

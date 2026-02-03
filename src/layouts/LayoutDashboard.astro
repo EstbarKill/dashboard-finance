@@ -1,7 +1,9 @@
 ---
-import "../styles/global.css";
-import Header from "../components/ui/dashboard/header.astro";
-import "../styles/components/dashboard/header.css"
+import "../styles/components/dashboard/general.css";
+import Header from "../components/ui/dashboard/Header.astro";
+import "../styles/components/dashboard/header.css";
+import "../styles/components/dashboard/sidebar.css";
+import Sidebar from "../components/ui/dashboard/Sidebar.astro";
 ---
 <!doctype html>
 <html lang="en">
@@ -10,14 +12,17 @@ import "../styles/components/dashboard/header.css"
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<link href="../styles/global.css" rel="stylesheet">
 		<title>Dashboard</title>
 	</head>
 <body class="layout-body">
-      <Header></Header>
-    <div class="layout-main">
-		<slot/>
-    </div>
+<div class="dashboard-layout">
+  <Header />
+  <div class="dashboard-main">
+    <Sidebar />
+    <main class="dashboard-content">
+      <slot />
+    </main>
+  </div>
+</div>
   </body>
 </html>
-	<script src="/scripts/global.js" defer>

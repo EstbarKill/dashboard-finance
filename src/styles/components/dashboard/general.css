@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+
+@tailwindcss utilities;
+
+@layer{
+    .dashboard-layout {
+  @apply min-h-screen bg-gray-50;
+}
+
+.dashboard-main {
+  @apply flex;
+}
+
+.dashboard-content {
+  @apply flex-1 p-6;
+}
+}

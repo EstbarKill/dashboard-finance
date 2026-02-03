@@ -4,7 +4,7 @@
 
 @layer components {
 .store-header {
-  @apply bg-white shadow px-6 py-4 flex items-center justify-between;
+  @apply bg-black shadow px-6 py-4 flex items-center justify-between;
 }
 
 .store-header__logo {

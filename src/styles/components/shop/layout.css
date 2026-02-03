@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@tailwindcss utilities;
+
+@layer components {
+.shop-layout {
+  @apply grid grid-cols-[270px_1fr] min-h-screen bg-gray-100;
+}
+
+.shop-sidebar {
+  @apply p-5 border-r bg-gray-300;
+}
+
+.shop-content {
+  @apply px-10 grid grid-cols-1 py-2;
+}
+}

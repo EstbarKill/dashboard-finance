@@ -1,0 +1,53 @@
+---
+import ProductModal from "./ProductModal.astro";
+import "../../../styles/components/dashboard/inventario.css";
+---
+
+  <section class="inventary">
+    <header class="inventary-header">
+      <h1 class="text-4xl">Inventario</h1>
+      <button id="open-modal-btn">Nuevo producto</button>
+    </header>
+    <section class="accions">
+      <nav>
+        <ul class="export-options flex justify-around mb-3 border-2 border-amber-600 rounded-lg bg-amber-100 p-2">
+          <li><a href="#">Listar</a></li>
+          <li><a href="#">Importar PDF</a></li>
+          <li><a href="#">Exportar PDF</a></li>
+        </ul>
+      </nav>
+</section>
+<ProductModal/>
+    <div class="inventary-filters">
+      <select id="category_id">
+        <option value="">Categorias</option>
+      </select>
+        <select id="category_id">
+        <option value="">Estado</option>
+      </select>
+        <select id="category_id">
+        <option value="">Metodo</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Buscar producto..."/>
+    </div>
+  
+    <table class="inventary-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Stock</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      </tbody>
+    </table>
+  </section>
+
+<script src="/scripts/dashboard/modal.js" type="module"></script>
+<script src="/scripts/dashboard/categorias.js" type="module"></script>
+<script src="/scripts/dashboard/inventario.js" type="module"></script>

@@ -1,20 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { ROUTES } from '../config/routes';
-import Header from '../components/ui/store/header.astro';
-import '../styles/components/store/header.css';
+
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-<Header>
-</Header>
-<ul class="pages">
+<ul class="pages justify-self-center text-3xl w-autobg-amber-200">
     <li class="list-pages"><a href={ROUTES.home} class="nav-link">Principal</a></li>
-    <li class="list-pages"><a href={ROUTES.prueba.compras} class="nav-link">Compras</a></li>
-    <li class="list-pages"><a href={ROUTES.prueba.ventas} class="nav-link">Ventas</a></li>
+    <li class="list-pages"><a href={ROUTES.shop.root} class="nav-link">Compras</a></li>
+    <li class="list-pages"><a href={ROUTES.dashboard.root} class="nav-link">Ventas</a></li>
     <li class="list-pages"><a href={ROUTES.prueba.admin} class="nav-link">Admin</a></li>
     <li class="list-pages"><a href={ROUTES.prueba.root} class="nav-link">Prueba</a></li>
 </ul>
