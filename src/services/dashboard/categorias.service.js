@@ -1,4 +1,4 @@
-/** Categorias */
+/** LOAD */
 async function loadCategories() {
   const res = await fetch("/api/categories");
   const categories = await res.json();
@@ -7,7 +7,7 @@ async function loadCategories() {
   const modalSelect = document.getElementById("modal-category");
 
   if (filterSelect) {
-    filterSelect.innerHTML = `<option value="">Todas</option>`;
+    filterSelect.innerHTML = `<option value="">Categorias</option>`;
   }
 
   if (modalSelect) {
@@ -32,5 +32,3 @@ async function loadCategories() {
 }
 
 document.addEventListener("DOMContentLoaded", loadCategories);
-
-/** Fin categorias */

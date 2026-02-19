@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+
+@tailwindcss utilities;
+
+@layer{
+    .container-stats{
+        @apply 
+        flex
+        bg-amber-100
+        w-120
+        h-80
+        rounded-2xl
+        justify-center
+        ;
+    }
+    .container-grafica{
+        @apply 
+        flex
+        absolute
+        rounded-2xl
+        min-w-110
+        bg-amber-800
+        m-2
+        p-2
+        ;
+    }
+      .container-stats-stock{
+        @apply 
+        flex
+        bg-blue-100
+        w-120
+        h-80
+        rounded-2xl
+        justify-center
+        ;
+    }
+    .container-grafica-stock{
+        @apply 
+        flex
+        absolute
+        rounded-2xl
+        min-w-110
+        bg-red-800
+        m-2
+        p-2
+        ;
+    }
+}

@@ -1,9 +1,18 @@
 ---
 import { ROUTES } from "../../../config/routes";
+
+const { user, storeName } = Astro.props;
 ---
-<header class="shop-header">
-  <div class="shop-header__logo">
-    ShopAnalytics
+
+<header class="store-header">
+  <div class="store-header__logo">
+    <a href={ROUTES.dashboard.root}>DASHBOARD</a>
+
+    {storeName && (
+      <span class="store-name text-xl font-semibold text-gray-700 hover:text-black transition-colors duration-300">
+        {storeName}
+      </span>
+    )}
   </div>
 
   <nav class="store-header__nav">
@@ -11,7 +20,7 @@ import { ROUTES } from "../../../config/routes";
   <a href={ROUTES.shop.promociones} class="nav-link">Promociones</a>
   <a href={ROUTES.shop.about} class="nav-link">Quiénes somos</a>
   <a href={ROUTES.shop.contacto} class="nav-link">Contacto</a>
-  <a href={ROUTES.shop.estadisticas} class="nav-link">Estadísticas</a>
-  <a href={ROUTES.login} class="nav-link nav-link--primary">Iniciar</a>
+  <a href={ROUTES.dashboard.root} class="nav-link">Dashboard</a>
+  <img class="w-11 h-11" src="/public/images/profile-prueba.png" alt="" />
   </nav>
 </header>

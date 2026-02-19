@@ -1,13 +1,23 @@
 ---
 import { ROUTES } from "../../../config/routes";
+
+const { user, storeName } = Astro.props;
 ---
 
 <header class="store-header">
-  <div class="store-header__logo"><a href={ROUTES.dashboard.root} class="nav-link">DASHBOARD</a></div>
+  <div class="store-header__logo">
+    <a href={ROUTES.dashboard.root}>DASHBOARD</a>
+
+    {storeName && (
+      <span class="store-name text-xl font-semibold text-gray-700 hover:text-black transition-colors duration-300">
+        {storeName}
+      </span>
+    )}
+  </div>
 
   <nav class="store-header__nav">
-    <a href={ROUTES.shop.root} class="nav-link">Tiendas</a>
-    <a href={ROUTES.dashboard.root} class="nav-link">Cuenta</a>
-      <img class="w-11 h-11" src="/public/images/profile-prueba.png" alt="" />
+    <a href={ROUTES.shop.root} class="nav-link">Ir de compras</a>
+    <a href={ROUTES.account.root} class="nav-link">Cuenta</a>
+    <img class="w-11 h-11" src="/public/images/profile-prueba.png" alt="" />
   </nav>
 </header>

@@ -18,6 +18,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("product-form");
+  const openBtn = document.getElementById("btn-delete");
+  const closeBtn = document.getElementById("modal-close");
+  const cancelBtn = document.getElementById("cancel-modal");
+
+  if (!modal || !openBtn) return;
+
+  const openModal = () => modal.classList.remove("hidden");
+  const closeModal = () => modal.classList.add("hidden");
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+  cancelBtn?.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+});
+
 
 /**Registrar Producto */
 document

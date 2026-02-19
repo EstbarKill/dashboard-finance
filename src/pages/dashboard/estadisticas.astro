@@ -1,6 +1,22 @@
 ---
-import LayoutDashboard from "../../layouts/LayoutDashboard.astro"
+import LayoutDashboard from "../../layouts/LayoutDashboard.astro";
+import CardVentas from "../../components/ui/dashboard/estadisticas/cardVentas.astro";
+import CardStock from "../../components/ui/dashboard/estadisticas/cardStock.astro";
 ---
+  <title>Estadisticas</title>
 <LayoutDashboard>
+<section class="estadisticas">
+  <header class="estadisticas-header">
+    <h1 class="text-4xl">Estadisticas</h1>
+  </header>
+  <section class="estadisticas-container bg-amber-500 grid grid-rows-4">
+    <div class="cardVentas">
+    <CardVentas/ >
+    </div>
+<div class="cardStock">
+    <CardStock/ >
+</div>
+  </section>
+</section>
 
-</LayoutDashboard> 
+</LayoutDashboard>

@@ -1,5 +1,67 @@
 ---
 import LayoutDashboard from "../../layouts/LayoutDashboard.astro";
 ---
+<title>Configuraciones</title>
 <LayoutDashboard>
+<section class="configuraciones">
+  <header class="config-header">
+    <h1 class="text-4xl">Configuraciones</h1>
+  </header>
+
+  <section class="config-options">
+    <button id="open-category-modal" class="config-btn">
+      Administrar categorías
+    </button>
+
+    <button class="config-btn">
+      Administrar productos
+    </button>
+
+    <button class="config-btn">
+      Configuración de tienda
+    </button>
+
+    <button class="config-btn">
+      Métodos de pago
+    </button>
+  </section>
+</section>
+
+<!-- Modal editar categoría -->
+<div id="modal-container" class="modal-overlay hidden">
+  <div class="modal-container">
+
+    <header class="modal-header">
+      <h2>Editar categoría</h2>
+      <button id="close-edit-category">✕</button>
+    </header>
+
+    <form id="edit-category-form" class="modal-body">
+      <input type="hidden" name="id" />
+
+      <div>
+        <label>Nombre</label>
+        <input type="text" name="name" required />
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" name="active" />
+          Categoría activa
+        </label>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" id="cancel-edit-category">Cancelar</button>
+        <button type="submit">Guardar</button>
+      </footer>
+    </form>
+
+  </div>
+</div>
+
+
+<script src="/src/services/dashboard/modal.service.js" type="module"></script>
+<script src="/src/services/dashboard/categorias.service.js" type="module"></script>
+
 </LayoutDashboard>

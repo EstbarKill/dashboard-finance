@@ -1,0 +1,62 @@
+<div id="product-modal-delete" class="modal-overlay hidden">
+  <div class="modal-container">
+
+    <header class="modal-header">
+      <h2>Eliminar producto</h2>
+      <button id="close-modal" class="modal-close">✕</button>
+    </header>
+
+    <form id="product-form" class="modal-body">
+
+      <div class="modal-grid">
+        <div>
+          <label>Nombre</label>
+          <input name="name" required />
+        </div>
+
+        <div>
+          <label>SKU</label>
+          <input name="sku" required />
+        </div>
+
+        <div>
+          <label>Categoría</label>
+          <select id="modal-category" name="category_id">
+            <option value="">Seleccionar</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Precio</label>
+          <input type="number" step="0.01" name="price" required />
+        </div>
+
+        <div>
+          <label>Costo</label>
+          <input type="number" step="0.01" name="cost" required />
+        </div>
+
+        <div>
+          <label>Stock</label>
+          <input type="number" name="stock" required />
+        </div>
+
+        <div>
+          <label>Stock mínimo</label>
+          <input type="number" name="min_stock" />
+        </div>
+      </div>
+
+      <div class="modal-textarea">
+        <label>Descripción</label>
+        <textarea name="description"></textarea>
+      </div>
+
+    </form>
+
+    <footer class="modal-footer">
+      <button type="button" id="cancel-modal">Cancelar</button>
+      <button type="submit" form="product-form">Guardar</button>
+    </footer>
+  </div>
+</div>

@@ -1,28 +1,51 @@
 ---
+export const prerender = false;
 import "../styles/components/dashboard/general.css";
 import Header from "../components/ui/dashboard/Header.astro";
 import "../styles/components/dashboard/header.css";
 import "../styles/components/dashboard/sidebar.css";
 import Sidebar from "../components/ui/dashboard/Sidebar.astro";
+
+
+import { requireAuth } from "../middleware/guards";
+import { db } from "../lib/db";
+
+const user = requireAuth(Astro.request);
+
+/* =========================
+   OBTENER TIENDA DEL USUARIO
+========================= */
+let storeName: string | null = null;
+
+if (user?.id) {
+  const [[store]]: any = await db.query(
+    `SELECT id,name FROM stores WHERE user_id = ? LIMIT 1`,
+    [user.id]
+  );
+
+  if (store) storeName = store.name;
+}
+
+
 ---
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<title>Dashboard</title>
-	</head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+</head>
+
 <body class="layout-body">
 <div class="dashboard-layout">
-  <Header />
+  <Header user={user} storeName={storeName} />
   <div class="dashboard-main">
     <Sidebar />
     <main class="dashboard-content">
+      Usuario ID: {user?.id} - Rol: {user?.role} | V. <span class="font-semibold text-[14px]">Beta 0.6</span>
       <slot />
     </main>
   </div>
 </div>
-  </body>
+</body>
 </html>
+<script src="/src/services/dashboard/general.service.js" type="module"></script>

@@ -1,0 +1,441 @@
+# 📘 Documentación Funcional y Técnica
+
+## Base de Datos Marketplace (1 tienda por usuario)
+
+Esta documentación describe **cómo funciona la base de datos**, su **estructura lógica**, y **cómo debe implementarse dentro de la plataforma web** (frontend + backend + dashboard + shop pública).
+
+> Sistema diseñado para plataforma e-commerce/marketplace con limitación estructural:
+> 🔒 **1 tienda por usuario vendedor**
+
+---
+
+# 🧠 Filosofía del diseño
+
+El sistema se construye bajo una arquitectura de capas:
+
+```
+Capa Presentación (Frontend)
+  - Shop pública
+  - Dashboard seller
+  - Panel admin
+
+Capa API (Backend)
+  - Auth
+  - Business logic
+  - Validaciones
+  - Seguridad
+
+Capa Persistencia (DB)
+  - Usuarios
+  - Tiendas
+  - Productos
+  - Pedidos
+  - Pagos
+  - Métricas
+```
+
+La base de datos no es solo almacenamiento, es el **núcleo transaccional del sistema**.
+
+---
+
+# 👤 USERS
+
+### Rol funcional
+
+Representa cualquier persona que interactúa con la plataforma.
+
+### Tipos de usuario:
+
+* `buyer` → comprador
+* `seller` → vendedor
+* `admin` → administrador
+
+### Uso en la plataforma:
+
+* Autenticación
+* Autorización por roles
+* Control de acceso
+* Seguridad
+
+### Flujo:
+
+```
+Registro → Login → Token → Sesión
+```
+
+---
+
+# 🏪 STORES
+
+### Rol funcional
+
+Representa una tienda virtual.
+
+### Restricción clave:
+
+```
+1 usuario = 1 tienda (unique_user_store)
+```
+
+### Flujo:
+
+```
+User (seller)
+   ↓
+Create Store
+   ↓
+Dashboard habilitado
+```
+
+### Uso en plataforma:
+
+* Página pública de tienda
+* Dashboard privado
+* Gestión de productos
+* Métricas
+* Ventas
+
+---
+
+# 🗂️ CATEGORIES
+
+### Rol funcional
+
+Clasificación lógica de productos.
+
+### Jerarquía:
+
+```
+Ropa
+ ├─ Camisas
+ │   ├─ Manga larga
+ │   └─ Manga corta
+ └─ Pantalones
+```
+
+### Uso:
+
+* Navegación
+* Filtros
+* SEO
+* Organización
+
+---
+
+# 👕 PRODUCTS
+
+### Rol funcional
+
+Entidad principal del comercio.
+
+### Representa:
+
+Producto base (modelo lógico)
+
+### Flujo:
+
+```
+Store → Create Product → Publicación
+```
+
+### Uso:
+
+* Shop pública
+* Buscador
+* Filtros
+* Dashboard seller
+* Orders
+
+---
+
+# 🎽 PRODUCT_VARIANTS
+
+### Rol funcional
+
+Variantes comerciales del producto.
+
+### Ejemplo:
+
+```
+Camiseta:
+  - Talla: M, Color: Roja
+  - Talla: L, Color: Roja
+  - Talla: M, Color: Negra
+```
+
+### Uso:
+
+* Control real de stock
+* Precios diferenciados
+* Checkout
+
+---
+
+# 🖼️ PRODUCT_IMAGES
+
+### Rol funcional
+
+Sistema de galería.
+
+### Uso:
+
+* Slider producto
+* Imágenes tienda
+* SEO
+
+---
+
+# 🛒 CARTS
+
+### Rol funcional
+
+Carrito persistente del usuario.
+
+### Flujo:
+
+```
+User → Add to cart → Checkout
+```
+
+---
+
+# 📦 ORDERS
+
+### Rol funcional
+
+Pedido comercial.
+
+### Estados:
+
+* pending
+* paid
+* processing
+* shipped
+* delivered
+* cancelled
+
+### Flujo:
+
+```
+Cart → Order → Payment → Delivery
+```
+
+---
+
+# 🧾 ORDER_ITEMS
+
+### Rol funcional
+
+Snapshot histórico del producto vendido.
+
+### Importante:
+
+El precio se guarda aquí para **historial financiero real**.
+
+---
+
+# 💳 PAYMENTS
+
+### Rol funcional
+
+Gestión de pagos.
+
+### Uso:
+
+* Pasarelas de pago
+* Confirmaciones
+* Reembolsos
+
+---
+
+# 📍 ADDRESSES
+
+### Rol funcional
+
+Gestión de envíos.
+
+---
+
+# ⭐ REVIEWS
+
+### Rol funcional
+
+Sistema de reputación.
+
+---
+
+# ❤️ FAVORITES
+
+### Rol funcional
+
+Wishlist del usuario.
+
+---
+
+# 📊 PRODUCT_VIEWS
+
+### Rol funcional
+
+Métricas y analítica.
+
+---
+
+# 🔁 FLUJOS PRINCIPALES
+
+## 🛍️ Flujo Buyer
+
+```
+Registro
+  ↓
+Login
+  ↓
+Explorar shop
+  ↓
+Ver producto
+  ↓
+Agregar carrito
+  ↓
+Checkout
+  ↓
+Pago
+  ↓
+Pedido
+  ↓
+Entrega
+  ↓
+Review
+```
+
+## 🏪 Flujo Seller
+
+```
+Registro
+  ↓
+Crear tienda
+  ↓
+Dashboard
+  ↓
+Crear producto
+  ↓
+Crear variantes
+  ↓
+Publicar
+  ↓
+Ventas
+  ↓
+Métricas
+```
+
+## 🛡️ Flujo Admin
+
+```
+Login admin
+  ↓
+Panel admin
+  ↓
+Gestión global
+  ↓
+Moderación
+  ↓
+Control tiendas
+```
+
+---
+
+# 🧩 Implementación en plataforma
+
+## Backend
+
+### Arquitectura recomendada:
+
+```
+/api
+  /auth
+  /users
+  /stores
+  /products
+  /variants
+  /cart
+  /orders
+  /payments
+  /reviews
+  /analytics
+```
+
+## Seguridad
+
+* JWT
+* Hash bcrypt
+* Middleware roles
+* ACL
+* Validación server-side
+
+---
+
+# 🧱 Reglas de negocio
+
+* Un seller solo puede modificar su tienda
+* Un buyer no puede acceder a dashboard
+* Un admin puede ver todo
+* Stock se valida antes de crear order
+* Variantes son obligatorias si existen
+
+---
+
+# 🧠 Lógica crítica
+
+### Checkout:
+
+```
+Validar stock
+  ↓
+Crear order
+  ↓
+Crear order_items
+  ↓
+Crear payment
+  ↓
+Confirmar pago
+  ↓
+Actualizar stock
+```
+
+---
+
+# 🧬 Escalabilidad
+
+Preparado para:
+
+* Microservicios
+* Sharding
+* Replicas
+* Cache Redis
+* CDN
+* Queue system
+* Event-driven
+
+---
+
+# 🏁 Conclusión
+
+Esta base de datos no es un CRUD.
+
+Es una **arquitectura comercial real**, diseñada para:
+
+✅ e-commerce real
+✅ marketplace
+✅ plataforma SaaS
+✅ sistema escalable
+✅ startup
+✅ producción
+
+---
+
+> Esta DB es la base de una plataforma comercial real, no un proyecto académico.
+
+---
+
+📌 Documento creado para implementación profesional
+📌 Nivel producción
+📌 Nivel startup
+📌 Nivel SaaS

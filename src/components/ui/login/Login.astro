@@ -1,0 +1,27 @@
+---
+import "../../../styles/components/login/login.css";
+---
+
+<section class="auth-container">
+  <form id="login-form" class="auth-card">
+    <h1>Iniciar sesión</h1>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" required />
+    </div>
+
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" name="password" required />
+    </div>
+
+    <button type="submit">Entrar</button>
+
+    <p class="auth-link">
+      ¿No tienes cuenta? <a href="/login/register">Regístrate</a>
+    </p>
+  </form>
+</section>
+
+<script type="module" src="/src/services/auth/login.service.js"></script>

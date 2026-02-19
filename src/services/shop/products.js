@@ -12,11 +12,7 @@ async function loadProducts() {
 
     card.innerHTML = `
       <div class="product-image"></div>
-      <h3>${p.name}</h3>
-      <p class="price">$ ${p.price.toLocaleString()}</p>
-      <button class="buy-btn">Comprar</button>
-      ${p.stock <= 5 ? `<span class="stock low">Últimas unidades</span>` : ""}
-    `;
+      <h3>${p.name}</h3>`;
 
     grid.appendChild(card);
   });

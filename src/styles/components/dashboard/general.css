@@ -4,8 +4,8 @@
 @tailwindcss utilities;
 
 @layer{
-    .dashboard-layout {
-  @apply min-h-screen bg-gray-50;
+.dashboard-layout {
+  @apply bg-gray-50;
 }
 
 .dashboard-main {
@@ -15,4 +15,136 @@
 .dashboard-content {
   @apply flex-1 p-6;
 }
+
+.dashboard-config {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.config-card {
+  @apply flex items-center justify-between
+         rounded-xl border bg-white
+         p-5 shadow-sm;
+}
+
+.config-card h3 {
+  @apply text-lg font-semibold;
+}
+
+.config-card p {
+  @apply text-sm text-gray-500;
+}
+.configuraciones {
+  @apply p-6;
+}
+
+.config-options {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4 mt-6;
+}
+
+.config-btn {
+  @apply p-4 border rounded-lg bg-white hover:bg-gray-100;
+}
+
+.category-table {
+  @apply w-full mt-4 border-collapse;
+}
+
+.category-table th,
+.category-table td {
+  @apply border p-2 text-left;
+}
+
+.btn-primary {
+  @apply px-4 py-2 rounded-lg
+         bg-blue-600 text-white
+         hover:bg-blue-700 transition;
+}
+.dashboard-table {
+  @apply w-full border-collapse text-sm;
+}
+
+.dashboard-table th {
+  @apply text-left border-b p-3;
+}
+
+.dashboard-table td {
+  @apply border-b p-3;
+}
+
+.badge-active {
+  @apply px-2 py-1 rounded bg-green-100 text-green-700;
+}
+
+.badge-inactive {
+  @apply px-2 py-1 rounded bg-gray-200 text-gray-600;
+}
+
+.btn-edit {
+  @apply text-blue-600 hover:underline mr-3;
+}
+
+.btn-danger {
+  @apply text-red-600 hover:underline;
+}
+
+.card-inventario {
+  @apply 
+  pl-2
+  border-2 
+  border-amber-400 
+  rounded-lg 
+  bg-white 
+  shadow-md 
+  m-5
+  min-w-150
+  min-h-40;
+}
+/** General Dashboard Styles */
+.general {
+  @apply p-6;
+}
+
+.general-header {
+  @apply mb-6;
+}
+
+.general-container {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.general-card {
+  @apply bg-white rounded-xl border shadow-sm p-4;
+}
+
+.full-width {
+  @apply md:col-span-2;
+}
+.general-table {
+  @apply w-full text-sm border-collapse;
+}
+
+.general-table th,
+.general-table td {
+  @apply border-b p-2 text-left;
+}
+
+.general-list {
+  @apply flex flex-col gap-2;
+}
+
+.general-list-item {
+  @apply flex justify-between border-b pb-1 text-sm;
+}
+
+.reports-grid {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.report-card {
+  @apply p-3 border rounded-lg text-center font-semibold bg-gray-50;
+}
+
+/**FIN General Dashboard Styles */
+
+
 }

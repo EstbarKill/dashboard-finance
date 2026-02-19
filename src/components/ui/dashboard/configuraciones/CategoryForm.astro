@@ -1,0 +1,29 @@
+<form id="category-form" class="category-form">
+  <input
+    type="text"
+    name="name"
+    placeholder="Nombre de la categoría"
+    required
+  />
+
+  <button type="submit" class="btn-primary">
+    Agregar
+  </button>
+</form>
+
+<script>
+  const form = document.getElementById("category-form");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = form.name.value;
+
+    await fetch("/api/dashboard/categories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+
+    window.location.reload();
+  });
+</script>

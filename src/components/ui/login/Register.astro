@@ -1,0 +1,37 @@
+---
+import "../../../styles/components/login/register.css";
+---
+
+<section class="auth-container">
+  <form id="register-form" class="auth-card">
+    <h1>Crear cuenta</h1>
+
+    <div class="field">
+      <label>Nombre</label>
+      <input type="text" name="name" required />
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" required />
+    </div>
+
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" name="password" required />
+    </div>
+
+    <div class="field">
+      <label>Nombre de la tienda</label>
+      <input type="text" name="store_name" required />
+    </div>
+
+    <button type="submit">Registrarse</button>
+
+    <p class="auth-link">
+      ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
+    </p>
+  </form>
+</section>
+
+<script type="module" src="/src/services/auth/register.service.js"></script>

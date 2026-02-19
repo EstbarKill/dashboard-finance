@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  modalId?: string;
+}
+
+const { title, description, modalId } = Astro.props;
+---
+
+<div class="config-card">
+  <div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+
+  {modalId && (
+    <button
+      class="btn-primary"
+      data-open-modal={modalId}
+    >
+      Administrar
+    </button>
+  )}
+</div>

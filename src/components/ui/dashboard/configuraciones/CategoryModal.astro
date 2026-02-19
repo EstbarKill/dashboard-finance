@@ -1,0 +1,22 @@
+---
+import CategoryTable from "./CategoryTable.astro";
+import CategoryForm from "./CategoryForm.astro";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div id={id} class="modal hidden">
+  <div class="modal-content">
+    <header class="modal-header">
+      <h2>Administrar categorías</h2>
+      <button data-close-modal>✕</button>
+    </header>
+
+    <CategoryForm />
+    <CategoryTable />
+  </div>
+</div>

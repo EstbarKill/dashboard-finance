@@ -21,8 +21,7 @@ export const ROUTES = {
   },
   admin:{
     root: "/admin",
-    usuarios: "/admin/usuarios",
-    roles: "/admin/roles",
+    usuarios: "/admin/usuarios"
   },
   prueba: {
     root: "/prueba",
@@ -30,4 +29,7 @@ export const ROUTES = {
     compras:"/store",
     admin:"/admin"
   },
+  account:{
+    root: "/account",
+  }
 };

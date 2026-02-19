@@ -13,10 +13,7 @@ async function loadFeaturedProducts() {
       <h3 class="product-title">${product.name}</h3>
       <p class="product-price">$${Number(product.price).toLocaleString()}</p>
 
-      <button class="buy-btn">Ver</button>
-      <span class="product-stock ${product.stock <= 5 ? 'low' : ''}">
-        ${product.stock <= 5 ? '⚠ Últimas unidades' : 'Disponible'}
-      </span>    
+      <button class="buy-btn">Ver</button>  
       </div>
     </article>
   `).join("");

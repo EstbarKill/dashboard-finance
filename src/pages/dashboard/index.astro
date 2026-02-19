@@ -1,7 +1,31 @@
---- 
+---
 import LayoutDashboard from "../../layouts/LayoutDashboard.astro";
+import GeneralCardInventario from "../../components/ui/dashboard/general/generalCard-inventario.astro";
+import GeneralCardVentas from "../../components/ui/dashboard/general/generalCard-ventas.astro";
+import GeneralCardReportes from "../../components/ui/dashboard/general/generalCard-reportes.astro";
+import "../../styles/components/dashboard/general.css";
+
 ---
 <title>General</title>
 <LayoutDashboard>
-    Estado
+  <section class="general">
+    <header class="general-header">
+      <h1 class="text-4xl">General</h1>
+    </header>
+
+    <section class="general-container">
+      <div class="general-card">
+        <GeneralCardInventario/>
+      </div>
+
+      <div class="general-card">
+        <GeneralCardVentas/>
+      </div>
+
+      <div class="general-card full-width">
+        <GeneralCardReportes/>
+      </div>
+    </section>
+  </section>
 </LayoutDashboard>
+
